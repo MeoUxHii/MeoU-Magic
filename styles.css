@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f8f9fa; color: #333; font-size: 14px; }
+
+.container { padding: 16px; }
+.hidden { display: none !important; }
+.btn { 
+    display: inline-flex; align-items: center; justify-content: center; 
+    padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; 
+    font-weight: 600; transition: all 0.2s; 
+}
+.btn-primary { background-color: #8b5cf6; color: white; }
+.btn-primary:hover { background-color: #7c3aed; }
+.btn-link { background: none; color: #8b5cf6; text-decoration: underline; padding: 0; border: none; font-weight: 600; cursor: pointer; }
+
+.icon-btn {
+    background: none; border: none; cursor: pointer; padding: 4px;
+    border-radius: 4px; transition: all 0.2s; display: inline-flex;
+    align-items: center; justify-content: center;
+}
+.icon-btn:hover { background-color: #eee; }
+.edit-btn:hover { background-color: #e0f2fe; }
+.delete-btn:hover { background-color: #fee2e2; }
+
+.input-group { margin-bottom: 12px; }
+.input-group label { display: block; margin-bottom: 4px; font-weight: 500; font-size: 13px; color: #555; }
+.input-control { 
+    width: 100%; padding: 8px 12px; border: 1px solid #ddd; 
+    border-radius: 6px; outline: none; transition: border 0.2s;
+}
+.input-control:focus { border-color: #8b5cf6; box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2); }
+.input-control[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed; }
+
+.header { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;}
+.header h2 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px;}
+.card { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; overflow: hidden; }
+
+.shortcut-list { list-style: none; overflow-y: auto; max-height: 300px; padding: 0;}
+.shortcut-item { padding: 12px 16px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; transition: background 0.2s;}
+.shortcut-item:hover { background: #fdfcff; }
+.tag { background: #ede9fe; color: #6d28d9; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-weight: bold; font-size: 12px; }
+.text-muted { color: #888; font-size: 13px; }
+
+.options-layout { display: flex; max-width: 900px; margin: 40px auto; height: 80vh; position: relative;}
+.sidebar { width: 320px; border-right: 1px solid #eee; padding: 24px; background: #fafafa; }
+.main-content { flex: 1; padding: 24px; overflow-y: auto; background: white; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle;}
+th { background: #f8f9fa; font-size: 13px; color: #666; font-weight: 600; }
+
+.modal-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); display: flex;
+    align-items: center; justify-content: center; z-index: 100;
+    backdrop-filter: blur(2px);
+}
+.modal-content {
+    background: white; padding: 24px; border-radius: 12px;
+    width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+#auth-view img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: cover;
+}
+
+#auth-view h2 {
+    margin-bottom: 5px;
+}
+
+#auth-view .text-muted {
+    margin-bottom: 20px;
+    display: block;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 11px;
+    margin-top: -8px;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 500;
+}
+
+.confirm-modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.confirm-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-no { background: #f1f5f9; color: #64748b; }
+.btn-no:hover { background: #e2e8f0; }
+.btn-yes { background: #ef4444; color: white; }
+.btn-yes:hover { background: #dc2626; }

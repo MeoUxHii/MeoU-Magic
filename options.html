@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cài đặt - MeoU Magic</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { background-color: #f1f5f9; margin: 0;}
+    </style>
+</head>
+<body>
+    <div id="auth-guard" class="hidden" style="text-align: center; padding: 100px;">
+        <h2 style="color: #ef4444;">Vui lòng bấm vào icon Extension và đăng nhập trước!</h2>
+    </div>
+
+    <div id="options-content" class="card options-layout hidden">
+        <div class="sidebar">
+            <h2 style="color: #8b5cf6; margin-bottom: 20px;">✨ Thêm Lối Tắt</h2>
+            <form id="add-form">
+                <div class="input-group">
+                    <label>Từ viết tắt</label>
+                    <input type="text" id="shortcut-input" class="input-control" required placeholder="VD: chao1, sdt...">
+                </div>
+                <span id="shortcut-error" class="error-msg hidden">Từ này đã được thêm</span>
+                
+                <div class="input-group">
+                    <label>Câu viết đầy đủ</label>
+                    <textarea id="text-input" class="input-control" rows="5" required placeholder="Xin chào..."></textarea>
+                </div>
+                <button type="submit" id="add-btn" class="btn btn-primary" style="width: 100%;">Lưu phím tắt</button>
+            </form>
+            <p id="save-status" style="color: #10b981; font-size: 13px; text-align: center; margin-top: 10px; display: none;">Đã lưu lên mây ☁️</p>
+        </div>
+
+        <div class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 16px;">
+                <h2 style="color: #334155;">Danh sách của bạn</h2>
+                <span id="count-badge" class="tag">0 mục</span>
+            </div>
+            <table id="options-table">
+                <thead>
+                    <tr>
+                        <th width="20%">Phím tắt</th>
+                        <th width="60%">Nội dung</th>
+                        <th width="20%" style="text-align: right;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+
+        <div id="edit-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h3 style="margin-bottom: 15px; color: #334155;">Chỉnh sửa Lối tắt</h3>
+                <div class="input-group">
+                    <label>Từ viết tắt</label>
+                    <input type="text" id="edit-shortcut" class="input-control">
+                </div>
+                <span id="edit-shortcut-error" class="error-msg hidden">Từ này đã được thêm</span>
+                <div class="input-group">
+                    <label>Nội dung</label>
+                    <textarea id="edit-text" class="input-control" rows="5"></textarea>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button id="cancel-edit-btn" class="icon-btn" title="Hủy">
+                        <svg width="28px" height="28px" viewBox="0 0 512 512"><g transform="translate(91.52, 91.52)"><polygon fill="#ef4444" points="328.96 30.29 298.66 0 164.48 134.4 30.29 0 0 30.29 134.4 164.48 0 298.66 30.29 328.96 164.48 194.56 298.66 328.96 328.96 298.66 194.56 164.48"></polygon></g></svg>
+                    </button>
+                    <button id="save-edit-btn" class="icon-btn" title="Lưu thay đổi">
+                        <svg width="28px" height="28px" viewBox="0 0 24 24" fill="none"><path d="M4 6C4 4.89543 4.89543 4 6 4H12H14.1716C14.702 4 15.2107 4.21071 15.5858 4.58579L19.4142 8.41421C19.7893 8.78929 20 9.29799 20 9.82843V12V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6Z" stroke="#10b981" stroke-width="2"/><path d="M8 4H13V7C13 7.55228 12.5523 8 12 8H9C8.44772 8 8 7.55228 8 7V4Z" stroke="#10b981" stroke-width="2"/><path d="M7 15C7 13.8954 7.89543 13 9 13H15C16.1046 13 17 13.8954 17 15V20H7V15Z" stroke="#10b981" stroke-width="2"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="delete-confirm-modal" class="modal-overlay hidden">
+            <div class="confirm-modal-content">
+                <p style="font-weight: 600; color: #334155;">Bạn có chắc muốn xóa?</p>
+                <div class="confirm-btns">
+                    <button id="confirm-delete-no" class="btn btn-no">Không</button>
+                    <button id="confirm-delete-yes" class="btn btn-yes">Có</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase/firebase-app-compat.js"></script>
+    <script src="firebase/firebase-auth-compat.js"></script>
+    <script src="firebase/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>
